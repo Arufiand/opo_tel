@@ -27,8 +27,22 @@ impl Media {
             }
             Media::Audiobook {title} => {
                 format!("Audiobook : {}", title)
-            }
+             }
         }
+    }
+}
+#[derive(Debug)]
+struct Catalog {
+    items : Vec<Media>,
+}
+
+impl Catalog {
+    fn new() -> Catalog {
+        Catalog { items : Vec::new() }
+    }
+
+    fn add(&mut self, media : Media) {
+        self.items.push(media)
     }
 }
 
@@ -41,8 +55,15 @@ fn main() {
     let good_movie = Media::Movie{title : String::from("GoodMovie"), director : String::from("GoodMovie")};
     let bad_book = Media::Book{title : String::from("BadBook"), author: String::from("BadBook")};
 
-    println!("{}",audiobook.description());
-    println!("{}",good_movie.description());
-    println!("{}",bad_book.description());
+    let mut catalog = Catalog::new();
 
+    catalog.add(audiobook);
+    catalog.add(good_movie);
+    catalog.add(bad_book);
+
+    // println!("{}",audiobook.description());
+    // println!("{}",good_movie.description());
+    // println!("{}",bad_book.description());
+
+    println!("{:#?}",catalog);
 }
