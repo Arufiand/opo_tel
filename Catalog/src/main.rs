@@ -2,7 +2,9 @@
 enum Media {
     Book {title : String, author : String},
     Movie{title : String, director : String},
-    Audiobook {title : String}
+    Audiobook {title : String},
+    Placeholder,
+    Podcast (u32)
 }
 
 impl Media {
@@ -27,7 +29,13 @@ impl Media {
             }
             Media::Audiobook {title} => {
                 format!("Audiobook : {}", title)
-             }
+            }
+            Media::Podcast(id) => {
+                format!("Podcast : {}", id)
+            }
+            Media::Placeholder => {
+                "Placeholder".to_string()
+            }
         }
     }
 }
@@ -54,12 +62,15 @@ fn main() {
     let audiobook = Media::Audiobook{title : String::from("An Audiobook")};
     let good_movie = Media::Movie{title : String::from("GoodMovie"), director : String::from("GoodMovie")};
     let bad_book = Media::Book{title : String::from("BadBook"), author: String::from("BadBook")};
-
+    let podcast = Media::Podcast(10);
+    let placeholder = Media::Placeholder;
     let mut catalog = Catalog::new();
 
     catalog.add(audiobook);
     catalog.add(good_movie);
     catalog.add(bad_book);
+    catalog.add(podcast);
+    catalog.add(placeholder);
 
     // println!("{}",audiobook.description());
     // println!("{}",good_movie.description());
