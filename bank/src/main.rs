@@ -27,6 +27,10 @@ impl Account {
         self.balance -= amount;
         self.balance
     }
+    
+    fn summary(&self) -> String {
+        format!("{} has a balance of {}", self.holder, self.balance)
+    }
 }
 
 impl Bank {
@@ -39,6 +43,17 @@ impl Bank {
     fn add_account(&mut self, account : Account) {
         self.accounts.push(account);
     }
+    
+    fn total_balance(&self) -> i32 {
+        self.accounts.iter().map(|account| account.balance).sum()
+    }
+    
+    fn summary(&self) -> Vec<String> {
+        self.accounts
+            .iter()
+            .map(|account| account.summary())
+            .collect::<Vec<String>>()
+    }
 }
 
 fn main() {
@@ -49,5 +64,6 @@ fn main() {
     account.withdraw(250);
     
     bank.add_account(account);
-    println!("{:#?}", bank);
+    println!("{:#?}", bank.summary());
+    println!("{:#?}", bank.total_balance());
 }
