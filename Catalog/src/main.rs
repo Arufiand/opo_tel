@@ -76,5 +76,15 @@ fn main() {
     // println!("{}",good_movie.description());
     // println!("{}",bad_book.description());
 
-    println!("{:#?}",catalog);
+    // println!("{:#?}",catalog);
+    
+    match catalog.items.get(10) {
+        Some(value) => {
+            println!("{:#?}", value);
+        }
+        None => {
+            println!("Nothing Found");
+        }
+    }
 }
+
