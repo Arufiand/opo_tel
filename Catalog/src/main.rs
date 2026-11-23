@@ -52,6 +52,20 @@ impl Catalog {
     fn add(&mut self, media : Media) {
         self.items.push(media)
     }
+    
+    fn get_by_index(&self, idx: usize) -> MightHaveAValue {
+        if self.items.len() > idx {
+            MightHaveAValue::ThereIsAValue(&self.items[idx])
+        }
+        else {
+            MightHaveAValue::NoValueAvailable
+        }
+    }
+}
+#[derive(Debug)]
+enum MightHaveAValue<'a> {
+    ThereIsAValue(&'a Media),
+    NoValueAvailable
 }
 
 fn print_media(media: Media) {
@@ -78,12 +92,21 @@ fn main() {
 
     // println!("{:#?}",catalog);
     
-    match catalog.items.get(10) {
-        Some(value) => {
+    // match catalog.items.get(10) {
+    //     Some(value) => {
+    //         println!("{:#?}", value);
+    //     }
+    //     None => {
+    //         println!("Nothing Found");
+    //     }
+    // }
+    
+    match catalog.get_by_index(0){
+        MightHaveAValue::ThereIsAValue(value) => {
             println!("{:#?}", value);
         }
-        None => {
-            println!("Nothing Found");
+        MightHaveAValue::NoValueAvailable => {
+            println!("NoValueAvailable");
         }
     }
 }
