@@ -53,20 +53,16 @@ impl Catalog {
         self.items.push(media)
     }
     
-    fn get_by_index(&self, idx: usize) -> MightHaveAValue {
+    fn get_by_index(&self, idx: usize) -> Option<&Media> {
         if self.items.len() > idx {
-            MightHaveAValue::ThereIsAValue(&self.items[idx])
+            Some(&self.items[idx])
         }
         else {
-            MightHaveAValue::NoValueAvailable
+            None
         }
     }
 }
-#[derive(Debug)]
-enum MightHaveAValue<'a> {
-    ThereIsAValue(&'a Media),
-    NoValueAvailable
-}
+
 
 fn print_media(media: Media) {
     println!("{:#?}", media);
@@ -101,13 +97,19 @@ fn main() {
     //     }
     // }
     
-    match catalog.get_by_index(0){
-        MightHaveAValue::ThereIsAValue(value) => {
-            println!("{:#?}", value);
-        }
-        MightHaveAValue::NoValueAvailable => {
-            println!("NoValueAvailable");
-        }
+    // match catalog.get_by_index(0){
+    //     MightHaveAValue::ThereIsAValue(value) => {
+    //         println!("{:#?}", value);
+    //     }
+    //     MightHaveAValue::NoValueAvailable => {
+    //         println!("NoValueAvailable");
+    //     }
+    // }
+    
+    if let Some(value) = catalog.get_by_index(9990) {
+        println!("Item in pattern match : {:#?}", value)
+    } else {
+        println!("No Item in pattern match") 
     }
 }
 
