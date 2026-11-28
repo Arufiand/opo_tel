@@ -106,10 +106,19 @@ fn main() {
     //     }
     // }
     
-    if let Some(value) = catalog.get_by_index(9990) {
-        println!("Item in pattern match : {:#?}", value)
-    } else {
-        println!("No Item in pattern match") 
+    // if let Some(value) = catalog.get_by_index(9990) {
+    //     println!("Item in pattern match : {:#?}", value)
+    // } else {
+    //     println!("No Item in pattern match")
+    // }
+
+    match catalog.get_by_index(0){
+        Some(value) => {
+            println!("{:#?}", value);
+        }
+        None => {
+            println!("NoValueAvailable");
+        }
     }
 }
 
