@@ -82,6 +82,13 @@ fn main() {
     catalog.add(podcast);
     catalog.add(placeholder);
 
+    let item = catalog.get_by_index(40);
+    let placeholder = Media::Placeholder;
+    
+    // println!("{:#?}", item.unwrap());
+    // println!("{:#?}", item.expect("expect media"));
+
+    println!("{:#?}", item.unwrap_or(&placeholder));
     // println!("{}",audiobook.description());
     // println!("{}",good_movie.description());
     // println!("{}",bad_book.description());
@@ -112,13 +119,13 @@ fn main() {
     //     println!("No Item in pattern match")
     // }
 
-    match catalog.get_by_index(0){
-        Some(value) => {
-            println!("{:#?}", value);
-        }
-        None => {
-            println!("NoValueAvailable");
-        }
-    }
+    // match catalog.get_by_index(0){
+    //     Some(value) => {
+    //         println!("{:#?}", value);
+    //     }
+    //     None => {
+    //         println!("NoValueAvailable");
+    //     }
+    // }
 }
 
