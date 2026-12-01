@@ -1,72 +1,7 @@
-#[derive(Debug)]
-enum Media {
-    Book {title : String, author : String},
-    Movie{title : String, director : String},
-    Audiobook {title : String},
-    Placeholder,
-    Podcast (u32)
-}
+mod content;
 
-impl Media {
-    fn description(&self) -> String {
-        // if let Media::Book { title, author } = self {
-        //     format!("Book : {} Author : {}", title, author)
-        // } else if let Media::Movie { title, director } = self {
-        //     format!("Movie: {} Director : {}", title, director)
-        // } else if let Media::Audiobook { title } = self {
-        //     format!("Audiobook: title: {}", title)
-        // }
-        // else {
-        //     String::from("Media Description")
-        // }
-
-        match self {
-            Media::Book {title, author} => {
-                format!("Book : {} Author : {}", title, author)
-            }
-            Media::Movie {title, director} => {
-                format!("Movie : {} Director : {}", title, director)
-            }
-            Media::Audiobook {title} => {
-                format!("Audiobook : {}", title)
-            }
-            Media::Podcast(id) => {
-                format!("Podcast : {}", id)
-            }
-            Media::Placeholder => {
-                "Placeholder".to_string()
-            }
-        }
-    }
-}
-#[derive(Debug)]
-struct Catalog {
-    items : Vec<Media>,
-}
-
-impl Catalog {
-    fn new() -> Catalog {
-        Catalog { items : Vec::new() }
-    }
-
-    fn add(&mut self, media : Media) {
-        self.items.push(media)
-    }
-
-    fn get_by_index(&self, idx: usize) -> Option<&Media> {
-        if self.items.len() > idx {
-            Some(&self.items[idx])
-        }
-        else {
-            None
-        }
-    }
-}
-
-
-fn print_media(media: Media) {
-    println!("{:#?}", media);
-}
+use content::media::Media;
+use content::catalog::Catalog;
 
 fn main() {
     let audiobook = Media::Audiobook{title : String::from("An Audiobook")};
