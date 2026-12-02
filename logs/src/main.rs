@@ -1,11 +1,26 @@
 use std::fs;
 use std::io::Error;
 
+fn extract_errors(text: &str) -> Vec<&str>{
+    let split_text = text.split("\n");
+    let mut results = vec![];
+    
+    for line in split_text {
+        if line.starts_with("ERROR") {
+            results.push(line);
+        }
+    }
+    
+    results
+}
 
 fn main() {
+    let mut error_logs = Vec::new();
+    
     match fs::read_to_string("logs.txt") {
-        Ok(contents) => {
-            println!("{:?}", contents.len());
+        Ok(contents) => { 
+            error_logs = extract_errors(&contents);
+            print!("{}", error_logs.join("\n"));
         }
         Err(error) => {
             println!("{:?}", error);
