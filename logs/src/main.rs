@@ -20,5 +20,21 @@ fn main() {
             println!("{}", e);
         }
     }
+    
+    match validate_email(String::from("al@abc.com")) {
+        Ok(..) => {
+            println!("Email is valid");
+        }
+        Err(e) => {
+            println!("{}", e);
+        }
+    }
 }
 
+fn validate_email(email : String) -> Result<(),Error> {
+    if email.contains("@") {
+        Ok(())
+    } else {
+        Err(Error::other("Email is invalid"))
+    }
+}
