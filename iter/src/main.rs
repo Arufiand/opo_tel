@@ -6,7 +6,10 @@ fn print_elements(elements: &Vec<String>){
 }
 
 fn print_elements_with_consumer_for_each(elements : &Vec<String>){
-    elements.iter().for_each(|el|println!("{}", el));
+    elements
+        .iter()
+        .map(|el|format!("{} {}", el, el))
+        .for_each(|el|println!("{}", el));
 }
 
 fn main() {
