@@ -5,6 +5,10 @@ fn print_elements(elements: &Vec<String>){
     }
 }
 
+fn print_elements_with_consumer_for_each(elements : &Vec<String>){
+    elements.iter().for_each(|el|println!("{}", el));
+}
+
 fn main() {
     let colors = vec![
         String::from("red"),
@@ -13,10 +17,10 @@ fn main() {
         String::from("yellow")
     ];
 
-    print_elements(&colors);
-    
+    // print_elements(&colors);
+    print_elements_with_consumer_for_each(&colors);
     // let mut colors_iter =  colors.iter();
-    // 
+    //
     // println!("{:#?}", colors_iter.next());
     // println!("{:#?}", colors_iter.next());
     // println!("{:#?}", colors_iter.next());
