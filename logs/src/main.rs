@@ -1,4 +1,5 @@
 use std::fs;
+use std::io::{Error, ErrorKind};
 
 fn extract_errors(text: &str) -> Vec<String>{
     let split_text = text.split("\n");
@@ -13,8 +14,20 @@ fn extract_errors(text: &str) -> Vec<String>{
     results
 }
 
-fn main() {
-    let log_text = fs::read_to_string("data/logs.txt").expect("Something went wrong reading the file");
+fn read_config_file() -> Result<String, Error> {
+    fs::read_to_string("data/logs.txt")
+}
+
+fn get_config() -> Result<String, Error> {
+    let config = read_config_file()?;
+    Ok(config)
+}
+
+fn main() -> Result<(), Error> {
+
+    let log_text = get_config()?;
     let results = extract_errors(log_text.as_str());
-    fs::write("data/results.txt", results.join("\n")).expect("Unable to write file");
+    fs::write("data/results.txt", results.join("\n"))?;
+
+    Ok(())
 }
