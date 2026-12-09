@@ -12,8 +12,17 @@ fn print_elements_with_consumer_for_each(elements : &[String]){
         .for_each(|el|println!("{}", el));
 }
 
+fn shorten_string( elements : &mut [String]) {
+    elements
+        .iter_mut()
+        .for_each(|el| {
+            el.truncate(1);
+            println!("{:#?}", el);
+        })
+}
+
 fn main() {
-    let colors = [
+    let mut colors = [
         String::from("red"),
         String::from("green"),
         String::from("blue"),
@@ -21,7 +30,8 @@ fn main() {
     ];
 
     // print_elements(&colors);
-    print_elements_with_consumer_for_each(&colors[1..3]);
+    shorten_string(&mut colors);
+    // print_elements_with_consumer_for_each(&colors[1..3]);
     // let mut colors_iter =  colors.iter();
     //
     // println!("{:#?}", colors_iter.next());
