@@ -7,11 +7,13 @@
       <sourceFolder url="file://$MODULE_DIR$/Catalog/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/logs/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/iter/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lifetimes/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/bank/target" />
       <excludeFolder url="file://$MODULE_DIR$/deck/target" />
       <excludeFolder url="file://$MODULE_DIR$/Catalog/target" />
       <excludeFolder url="file://$MODULE_DIR$/logs/target" />
       <excludeFolder url="file://$MODULE_DIR$/iter/target" />
+      <excludeFolder url="file://$MODULE_DIR$/lifetimes/target" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
