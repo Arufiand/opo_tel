@@ -41,6 +41,16 @@ fn explode(elements : &[String]) -> Vec<Vec<String>> {
                 .collect()
         ).collect()
 }
+
+fn find_color_or(elements: &[String], search: &str, fallback : &str) -> String {
+    elements
+        .iter()
+        .find(|el| el.contains(search))
+        .map_or(
+            String::from(fallback), 
+            |el | el.to_lowercase()
+        )
+} 
 fn main() {
     let colors = vec![
         String::from("red"),
@@ -59,8 +69,11 @@ fn main() {
     // 
     // print_elements(&destination);
     
-    let exploded = explode( &colors);
-    println!("{:#?}", exploded);
+    // let exploded = explode( &colors);
+    // println!("{:#?}", exploded);
+    
+    let found_color = find_color_or(&colors, "akps", "purple");
+    println!("{}", found_color);
     // print_elements_with_consumer_for_each(&colors[1..3]);
     // let mut colors_iter =  colors.iter();
     //
