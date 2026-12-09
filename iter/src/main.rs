@@ -28,8 +28,12 @@ fn to_uppercase_string(elements : &[String]) -> Vec<String> {
         .collect::<Vec<String>>()
 }
 
+fn move_elements(vec_a : Vec<String>, vec_b : &mut Vec<String>) {
+    vec_a.into_iter().for_each(|el| vec_b.push(el))
+}
+
 fn main() {
-    let colors = [
+    let colors = vec![
         String::from("red"),
         String::from("green"),
         String::from("blue"),
@@ -38,8 +42,13 @@ fn main() {
 
     // print_elements(&colors);
     // shorten_string(&mut colors);
-    let uppercased = to_uppercase_string(&colors);
-    print_elements(&uppercased);
+    // let uppercased = to_uppercase_string(&colors);
+    // print_elements(&uppercased);
+    
+    let mut destination = vec![];
+    move_elements(colors, &mut destination);
+    
+    print_elements(&destination);
     // print_elements_with_consumer_for_each(&colors[1..3]);
     // let mut colors_iter =  colors.iter();
     //
