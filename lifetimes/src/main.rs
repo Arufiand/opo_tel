@@ -12,6 +12,11 @@ fn next_language<'a> (languages: &'a [String], current: &str) -> &'a str {
 
     languages.last().unwrap()
 }
+
+fn last_language(languages: &[String]) -> &str {
+    languages.last().unwrap()
+}
+
 fn main() {
 
     let languages = vec![
@@ -20,6 +25,8 @@ fn main() {
         String::from("Javascript"),
     ];
 
-    let result = next_language(&languages, "go");
+    let result = next_language(&languages, "Rust");
+    let last = last_language(&languages);
     println!("{}", result);
+    println!("{}", last);
 }
